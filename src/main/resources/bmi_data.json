@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Arif",
+    "age": 25,
+    "weight": 70,
+    "height": 1.75,
+    "bmi": 22.86,
+    "category": "Normal",
+    "gender": "Male"
+  },
+  {
+    "name": "Nusrat",
+    "age": 30,
+    "weight": 85,
+    "height": 1.65,
+    "bmi": 31.22,
+    "category": "Obese",
+    "gender": "Female"
+  },
+  {
+    "name": "Rahim",
+    "age": 40,
+    "weight": 60,
+    "height": 1.70,
+    "bmi": 20.76,
+    "category": "Normal",
+    "gender": "Male"
+  },
+  {
+    "name": "Karim",
+    "age": 28,
+    "weight": 50,
+    "height": 1.75,
+    "bmi": 16.33,
+    "category": "Underweight",
+    "gender": "Male"
+  },
+  {
+    "name": "Sara",
+    "age": 35,
+    "weight": 68,
+    "height": 1.60,
+    "bmi": 26.56,
+    "category": "Overweight",
+    "gender": "Female"
+  }
+]

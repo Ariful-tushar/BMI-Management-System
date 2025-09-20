@@ -1,0 +1,92 @@
+{
+  "Jakub" : {
+    "name" : "Jakub",
+    "age" : 30,
+    "weight" : 78.0,
+    "height" : 5.6,
+    "bmi" : 2.487244897959184,
+    "category" : "Underweight",
+    "gender" : "Male"
+  },
+  "Elham" : {
+    "name" : "Elham",
+    "age" : 28,
+    "weight" : 56.0,
+    "height" : 5.4,
+    "bmi" : 1.9204389574759944,
+    "category" : "Underweight",
+    "gender" : "Female"
+  },
+  "Sara" : {
+    "name" : "Sara",
+    "age" : 35,
+    "weight" : 68.0,
+    "height" : 1.6,
+    "bmi" : 26.56,
+    "category" : "Overweight",
+    "gender" : "Female"
+  },
+  "Tushar" : {
+    "name" : "Tushar",
+    "age" : 25,
+    "weight" : 40.0,
+    "height" : 4.5,
+    "bmi" : 1.9753086419753085,
+    "category" : "Underweight",
+    "gender" : "Male"
+  },
+  "Rahim" : {
+    "name" : "Rahim",
+    "age" : 40,
+    "weight" : 60.0,
+    "height" : 1.7,
+    "bmi" : 20.76,
+    "category" : "Normal",
+    "gender" : "Male"
+  },
+  "Lamia" : {
+    "name" : "Lamia",
+    "age" : 27,
+    "weight" : 42.0,
+    "height" : 1.55,
+    "bmi" : 17.47,
+    "category" : "Underweight",
+    "gender" : "Female"
+  },
+  "Karim" : {
+    "name" : "Karim",
+    "age" : 28,
+    "weight" : 50.0,
+    "height" : 1.75,
+    "bmi" : 16.33,
+    "category" : "Underweight",
+    "gender" : "Male"
+  },
+  "Joya" : {
+    "name" : "Joya",
+    "age" : 22,
+    "weight" : 48.0,
+    "height" : 1.58,
+    "bmi" : 19.23,
+    "category" : "Normal",
+    "gender" : "Female"
+  },
+  "Shahid" : {
+    "name" : "Shahid",
+    "age" : 50,
+    "weight" : 102.0,
+    "height" : 1.72,
+    "bmi" : 34.47,
+    "category" : "Obese",
+    "gender" : "Male"
+  },
+  "Tanvir" : {
+    "name" : "Tanvir",
+    "age" : 45,
+    "weight" : 95.0,
+    "height" : 1.8,
+    "bmi" : 29.32,
+    "category" : "Overweight",
+    "gender" : "Male"
+  }
+}
