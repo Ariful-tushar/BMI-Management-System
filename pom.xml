@@ -73,7 +73,9 @@
   </dependencies>
 
   <build>
-    <plugin>
+    <plugins>
+      <!-- ✅ Modern, supported JAX-WS plugin -->
+      <plugin>
   <groupId>com.sun.xml.ws</groupId>
   <artifactId>jaxws-maven-plugin</artifactId>
   <version>3.0.2</version>
@@ -92,6 +94,7 @@
     </execution>
   </executions>
 </plugin>
+
 
       <!-- ✅ Make JAR runnable -->
       <plugin>
