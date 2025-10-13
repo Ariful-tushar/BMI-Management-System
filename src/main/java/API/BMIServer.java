@@ -9,7 +9,8 @@ import org.eclipse.jetty.server.handler.HandlerList;
 public class BMIServer {
 
     public static void main(String[] args) throws Exception {
-        Server server = new Server(8082);
+        int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+        Server server = new Server(port);
 
         // 1. Context handler for servlets
         ServletContextHandler servletContext = new ServletContextHandler(ServletContextHandler.SESSIONS);
