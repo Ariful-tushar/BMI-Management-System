@@ -101,6 +101,24 @@
     <finalName>SOA_PROJECT_BMI_TASK2_2</finalName>
 
     <plugins>
+		<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-dependency-plugin</artifactId>
+  <version>3.6.0</version>
+  <executions>
+    <execution>
+      <id>copy-dependencies</id>
+      <phase>package</phase>
+      <goals>
+        <goal>copy-dependencies</goal>
+      </goals>
+      <configuration>
+        <outputDirectory>${project.build.directory}/dependency</outputDirectory>
+        <includeScope>runtime</includeScope>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
       <!-- ✅ Compiler plugin -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
