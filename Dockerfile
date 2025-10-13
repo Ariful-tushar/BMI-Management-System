@@ -1,15 +1,15 @@
-# Use a lightweight JDK base image
+# ---------- Base image ----------
 FROM eclipse-temurin:17-jdk
 
-# Set working directory
+# Set working directory inside container
 WORKDIR /app
 
-# Copy compiled output (WAR + compiled classes)
+# Copy everything from your current project directory
 COPY . .
 
-# Railway provides PORT dynamically
+# Railway dynamically assigns PORT
 ENV PORT=8080
 EXPOSE 8080
 
-# Run your BMIServer (Jetty-based)
-CMD java -cp "target/classes:target/dependency/*:target/SOA_PROJECT_BMI_TASK2_2.war" API.BMIServer
+# Run your Jetty BMIServer manually
+CMD java -cp "SOA_PROJECT_BMI_TASK2_2.war:target/classes:target/dependency/*" API.BMIServer
