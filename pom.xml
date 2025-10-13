@@ -18,123 +18,83 @@
   </properties>
 
   <dependencies>
-    <!-- ✅ Dependency from your Task 1-2 project -->
-    <dependency>
-      <groupId>2025_SOA_L2_01_ws_jp</groupId>
-      <artifactId>2025_SOA_L2_01_ws_jp</artifactId>
-      <version>0.0.1-SNAPSHOT</version>
-    </dependency>
+    <!-- ✅ Your own service dependency -->
+  <dependency>
+    <groupId>2025_SOA_L2_01_ws_jp</groupId>
+    <artifactId>2025_SOA_L2_01_ws_jp</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+  </dependency>
 
-    <!-- ✅ JSON -->
-    <dependency>
-      <groupId>com.fasterxml.jackson.core</groupId>
-      <artifactId>jackson-databind</artifactId>
-      <version>2.17.0</version>
-    </dependency>
+  <!-- ✅ JSON processing -->
+  <dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-databind</artifactId>
+    <version>2.17.0</version>
+  </dependency>
 
-    <dependency>
-      <groupId>com.fasterxml.jackson.core</groupId>
-      <artifactId>jackson-core</artifactId>
-      <version>2.17.0</version>
-    </dependency>
+  <dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-core</artifactId>
+    <version>2.17.0</version>
+  </dependency>
 
-    <dependency>
-      <groupId>com.fasterxml.jackson.core</groupId>
-      <artifactId>jackson-annotations</artifactId>
-      <version>2.17.0</version>
-    </dependency>
+  <dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-annotations</artifactId>
+    <version>2.17.0</version>
+  </dependency>
 
-    <!-- ✅ Servlet API -->
-    <dependency>
-      <groupId>javax.servlet</groupId>
-      <artifactId>javax.servlet-api</artifactId>
-      <version>4.0.1</version>
-      <scope>provided</scope>
-    </dependency>
+  <!-- ✅ Jetty + Servlet (for embedded Jetty server) -->
+  <dependency>
+    <groupId>org.eclipse.jetty</groupId>
+    <artifactId>jetty-server</artifactId>
+    <version>9.4.51.v20230217</version>
+  </dependency>
 
-    <!-- ✅ Jetty (for local run) -->
-    <dependency>
-      <groupId>org.eclipse.jetty</groupId>
-      <artifactId>jetty-server</artifactId>
-      <version>9.4.51.v20230217</version>
-    </dependency>
+  <dependency>
+    <groupId>org.eclipse.jetty</groupId>
+    <artifactId>jetty-servlet</artifactId>
+    <version>9.4.51.v20230217</version>
+  </dependency>
 
-    <dependency>
-      <groupId>org.eclipse.jetty</groupId>
-      <artifactId>jetty-servlet</artifactId>
-      <version>9.4.51.v20230217</version>
-    </dependency>
-	<dependency>
-  <groupId>jakarta.xml.bind</groupId>
-  <artifactId>jakarta.xml.bind-api</artifactId>
-  <version>3.0.1</version>
-</dependency>
+  <!-- ✅ Servlet API (runtime included!) -->
+  <dependency>
+    <groupId>javax.servlet</groupId>
+    <artifactId>javax.servlet-api</artifactId>
+    <version>4.0.1</version>
+  </dependency>
 
-<dependency>
-  <groupId>org.glassfish.jaxb</groupId>
-  <artifactId>jaxb-runtime</artifactId>
-  <version>3.0.2</version>
-</dependency>
+  <!-- ✅ JAXB (use javax.* versions, not jakarta.*) -->
+  <dependency>
+    <groupId>javax.xml.bind</groupId>
+    <artifactId>jaxb-api</artifactId>
+    <version>2.3.1</version>
+  </dependency>
 
-<!-- Activation framework required by JAXB -->
-<dependency>
-  <groupId>com.sun.activation</groupId>
-  <artifactId>jakarta.activation</artifactId>
-  <version>2.0.1</version>
-</dependency>
-<!-- JAXB Core API (needed for annotations like XmlElement, XmlAccessType) -->
-<dependency>
-  <groupId>jakarta.xml.bind</groupId>
-  <artifactId>jakarta.xml.bind-api</artifactId>
-  <version>4.0.2</version>
-</dependency>
+  <dependency>
+    <groupId>org.glassfish.jaxb</groupId>
+    <artifactId>jaxb-runtime</artifactId>
+    <version>2.3.3</version>
+  </dependency>
 
-<!-- JAXB Runtime Implementation (needed for JAXBElement, marshalling/unmarshalling) -->
-<dependency>
-  <groupId>org.glassfish.jaxb</groupId>
-  <artifactId>jaxb-runtime</artifactId>
-  <version>4.0.3</version>
-</dependency>
+  <dependency>
+    <groupId>com.sun.activation</groupId>
+    <artifactId>javax.activation</artifactId>
+    <version>1.2.0</version>
+  </dependency>
 
-<!-- Activation Framework (required by JAXB runtime for data types) -->
-<dependency>
-  <groupId>com.sun.activation</groupId>
-  <artifactId>jakarta.activation</artifactId>
-  <version>2.0.1</version>
-</dependency>
-<!-- ✅ JAXB API (annotations, XmlElement, XmlAccessType, JAXBElement) -->
-<dependency>
-  <groupId>jakarta.xml.bind</groupId>
-  <artifactId>jakarta.xml.bind-api</artifactId>
-  <version>2.3.3</version>
-</dependency>
+  <!-- ✅ JAX-WS (for wsimport + SOAP communication) -->
+  <dependency>
+    <groupId>javax.xml.ws</groupId>
+    <artifactId>jaxws-api</artifactId>
+    <version>2.3.1</version>
+  </dependency>
 
-<!-- ✅ JAXB Runtime Implementation (needed to actually run / compile JAXBElement classes) -->
-<dependency>
-  <groupId>org.glassfish.jaxb</groupId>
-  <artifactId>jaxb-runtime</artifactId>
-  <version>2.3.3</version>
-</dependency>
-
-<!-- ✅ Activation framework required by JAXB -->
-<dependency>
-  <groupId>com.sun.activation</groupId>
-  <artifactId>jakarta.activation</artifactId>
-  <version>1.2.2</version>
-</dependency>
-<!-- ✅ JAX-WS API (provides WebServiceException, Service, etc.) -->
-<dependency>
-  <groupId>javax.xml.ws</groupId>
-  <artifactId>jaxws-api</artifactId>
-  <version>2.3.1</version>
-</dependency>
-
-<!-- ✅ JAX-WS Runtime (Metro implementation) -->
-<dependency>
-  <groupId>com.sun.xml.ws</groupId>
-  <artifactId>rt</artifactId>
-  <version>2.3.3</version>
-</dependency>
+  <dependency>
+    <groupId>com.sun.xml.ws</groupId>
+    <artifactId>rt</artifactId>
+    <version>2.3.3</version>
+  </dependency>
   </dependencies>
 
   <build>
