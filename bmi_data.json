@@ -8,15 +8,6 @@
     "category" : "Underweight",
     "gender" : "Female"
   },
-  "Rahman" : {
-    "name" : "Rahman",
-    "age" : 78,
-    "weight" : 59.0,
-    "height" : 4.9,
-    "bmi" : 2.457309454394002,
-    "category" : "Underweight",
-    "gender" : "Male"
-  },
   "Sara" : {
     "name" : "Sara",
     "age" : 35,

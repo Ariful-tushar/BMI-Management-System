@@ -10,7 +10,16 @@ public class BMIServer {
 
     public static void main(String[] args) throws Exception {
         // Use Railway's assigned PORT or default to 8080
-        int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+        int port;
+        String portEnv = System.getenv("PORT");
+        String portProp = System.getProperty("PORT");
+        if (portProp != null) {
+            port = Integer.parseInt(portProp);
+        } else if (portEnv != null) {
+            port = Integer.parseInt(portEnv);
+        } else {
+            port = 8080;
+        }
         Server server = new Server(port);
 
         // Context handler for servlets
