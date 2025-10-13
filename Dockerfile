@@ -1,16 +1,25 @@
-# Use OpenJDK 21 lightweight image
-FROM eclipse-temurin:21-jdk
-
-# Set working directory
+# ---------- Build stage ----------
+FROM maven:3.9.8-eclipse-temurin-21 AS builder
 WORKDIR /app
 
-# Copy the compiled WAR and your server launcher class files
-COPY target/SOA_PROJECT_BMI_TASK2_2.war /app/SOA_PROJECT_BMI_TASK2_2.war
-COPY target/classes /app/classes
+# copy only the necessary sources
+COPY pom.xml .
+COPY src ./src
 
-# Railway provides a dynamic port
+# build the WAR (skip tests for faster builds)
+RUN mvn clean package -DskipTests
+
+# ---------- Run stage ----------
+FROM eclipse-temurin:21-jdk
+WORKDIR /app
+
+# copy build output
+COPY --from=builder /app/target/SOA_PROJECT_BMI_TASK2_2.war /app/SOA_PROJECT_BMI_TASK2_2.war
+COPY --from=builder /app/target/classes /app/classes
+
+# set Railway dynamic port
 ENV PORT=8080
 EXPOSE ${PORT}
 
-# Run Jetty embedded launcher
+# start Jetty-based server (replace API.BMIServer with your real main class)
 CMD ["sh", "-c", "java -cp classes:SOA_PROJECT_BMI_TASK2_2.war API.BMIServer ${PORT}"]
