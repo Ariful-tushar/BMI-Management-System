@@ -1,25 +1,26 @@
-# ---------- Build stage ----------
-FROM maven:3.9.8-eclipse-temurin-21 AS builder
+# ---------- Build Stage ----------
+FROM maven:3.9.9-eclipse-temurin-17 AS build
 WORKDIR /app
 
+# Copy pom and source
 COPY pom.xml .
 COPY src ./src
 
+# Package the WAR (skip tests and WSDL fetching)
 RUN mvn clean package -DskipTests -Djaxws.skip=true
 
-# ---------- Run stage ----------
-FROM eclipse-temurin:21-jdk
-WORKDIR /app
+# ---------- Runtime Stage ----------
+FROM tomcat:9.0-jdk17-temurin
+WORKDIR /usr/local/tomcat
 
-# Copy the WAR built in previous stage
-COPY --from=builder /app/target/SOA_PROJECT_BMI_TASK2_2.war /app/app.war
+# Remove default ROOT app
+RUN rm -rf webapps/*
 
-# Railway provides a dynamic port
-ENV PORT=8080
-EXPOSE ${PORT}
+# Copy built WAR from previous stage
+COPY --from=build /app/target/*.war webapps/ROOT.war
 
-# Start your app using Jetty Runner
-RUN mkdir /opt/jetty && \
-    wget -qO /opt/jetty/jetty-runner.jar https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-runner/9.4.51.v20230217/jetty-runner-9.4.51.v20230217.jar
+# Railway dynamically assigns $PORT — update Tomcat to use it
+RUN sed -i 's/port="8080"/port="${PORT}"/g' conf/server.xml
 
-CMD ["sh", "-c", "java -jar /opt/jetty/jetty-runner.jar --port ${PORT} /app/app.war"]
+EXPOSE 8080
+CMD ["catalina.sh", "run"]

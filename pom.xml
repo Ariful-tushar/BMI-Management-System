@@ -1,96 +1,196 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>SOA_PROJECT_BMI_TASK2_2</groupId>
   <artifactId>SOA_PROJECT_BMI_TASK2_2</artifactId>
   <version>0.0.1-SNAPSHOT</version>
-  <packaging>jar</packaging>
-	<build>
-	  <plugins>
-	    <plugin>
-	      <groupId>org.codehaus.mojo</groupId>
-	      <artifactId>jaxws-maven-plugin</artifactId>
-	      <version>2.6</version>
-	      <executions>
-	        <execution>
-	          <goals>
-	            <goal>wsimport</goal>
-	          </goals>
-	        </execution>
-	      </executions>
-	      <configuration>
-	        <wsdlUrls>
-	          <wsdlUrl>http://localhost:8081/bmi?wsdl</wsdlUrl>
-	        </wsdlUrls>
-	        <packageName>BMI_Client</packageName>
-	        <sourceDestDir>${project.build.directory}/generated-sources/wsimport</sourceDestDir>
-	      </configuration>
-	    </plugin>
-	  </plugins>
-	</build>
+  <packaging>war</packaging>
+
   <name>SOA_PROJECT_BMI_TASK2_2</name>
   <url>http://maven.apache.org</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
   </properties>
 
   <dependencies>
+    <!-- ✅ Dependency from your Task 1-2 project -->
     <dependency>
-      <groupId>junit</groupId>
-      <artifactId>junit</artifactId>
-      <version>3.8.1</version>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-    	<groupId>2025_SOA_L2_01_ws_jp</groupId>
-    	<artifactId>2025_SOA_L2_01_ws_jp</artifactId>
-    	<version>0.0.1-SNAPSHOT</version>
-    </dependency>
-	<dependency>
-	  <groupId>com.fasterxml.jackson.core</groupId>
-	  <artifactId>jackson-databind</artifactId>
-	  <version>2.17.0</version>
-	</dependency>
-	
-	<dependency>
-	  <groupId>com.fasterxml.jackson.core</groupId>
-	  <artifactId>jackson-core</artifactId>
-	  <version>2.17.0</version>
-	</dependency>
-	
-	<dependency>
-	  <groupId>com.fasterxml.jackson.core</groupId>
-	  <artifactId>jackson-annotations</artifactId>
-	  <version>2.17.0</version>
-	</dependency>
-	<dependency>
-	  <groupId>javax.servlet</groupId>
-	  <artifactId>javax.servlet-api</artifactId>
-	  <version>4.0.1</version>
-	  <scope>provided</scope>
-	</dependency>
-    <!-- Jetty Server -->
-    <dependency>
-        <groupId>org.eclipse.jetty</groupId>
-        <artifactId>jetty-server</artifactId>
-        <version>9.4.51.v20230217</version>
+      <groupId>2025_SOA_L2_01_ws_jp</groupId>
+      <artifactId>2025_SOA_L2_01_ws_jp</artifactId>
+      <version>0.0.1-SNAPSHOT</version>
     </dependency>
 
-    <!-- Jetty Servlet -->
+    <!-- ✅ JSON -->
     <dependency>
-        <groupId>org.eclipse.jetty</groupId>
-        <artifactId>jetty-servlet</artifactId>
-        <version>9.4.51.v20230217</version>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>2.17.0</version>
     </dependency>
 
-    <!-- Servlet API -->
     <dependency>
-        <groupId>javax.servlet</groupId>
-        <artifactId>javax.servlet-api</artifactId>
-        <version>4.0.1</version>
-        <scope>provided</scope>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-core</artifactId>
+      <version>2.17.0</version>
     </dependency>
+
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-annotations</artifactId>
+      <version>2.17.0</version>
+    </dependency>
+
+    <!-- ✅ Servlet API -->
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>javax.servlet-api</artifactId>
+      <version>4.0.1</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- ✅ Jetty (for local run) -->
+    <dependency>
+      <groupId>org.eclipse.jetty</groupId>
+      <artifactId>jetty-server</artifactId>
+      <version>9.4.51.v20230217</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.eclipse.jetty</groupId>
+      <artifactId>jetty-servlet</artifactId>
+      <version>9.4.51.v20230217</version>
+    </dependency>
+	<dependency>
+  <groupId>jakarta.xml.bind</groupId>
+  <artifactId>jakarta.xml.bind-api</artifactId>
+  <version>3.0.1</version>
+</dependency>
+
+<dependency>
+  <groupId>org.glassfish.jaxb</groupId>
+  <artifactId>jaxb-runtime</artifactId>
+  <version>3.0.2</version>
+</dependency>
+
+<!-- Activation framework required by JAXB -->
+<dependency>
+  <groupId>com.sun.activation</groupId>
+  <artifactId>jakarta.activation</artifactId>
+  <version>2.0.1</version>
+</dependency>
+<!-- JAXB Core API (needed for annotations like XmlElement, XmlAccessType) -->
+<dependency>
+  <groupId>jakarta.xml.bind</groupId>
+  <artifactId>jakarta.xml.bind-api</artifactId>
+  <version>4.0.2</version>
+</dependency>
+
+<!-- JAXB Runtime Implementation (needed for JAXBElement, marshalling/unmarshalling) -->
+<dependency>
+  <groupId>org.glassfish.jaxb</groupId>
+  <artifactId>jaxb-runtime</artifactId>
+  <version>4.0.3</version>
+</dependency>
+
+<!-- Activation Framework (required by JAXB runtime for data types) -->
+<dependency>
+  <groupId>com.sun.activation</groupId>
+  <artifactId>jakarta.activation</artifactId>
+  <version>2.0.1</version>
+</dependency>
+<!-- ✅ JAXB API (annotations, XmlElement, XmlAccessType, JAXBElement) -->
+<dependency>
+  <groupId>jakarta.xml.bind</groupId>
+  <artifactId>jakarta.xml.bind-api</artifactId>
+  <version>2.3.3</version>
+</dependency>
+
+<!-- ✅ JAXB Runtime Implementation (needed to actually run / compile JAXBElement classes) -->
+<dependency>
+  <groupId>org.glassfish.jaxb</groupId>
+  <artifactId>jaxb-runtime</artifactId>
+  <version>2.3.3</version>
+</dependency>
+
+<!-- ✅ Activation framework required by JAXB -->
+<dependency>
+  <groupId>com.sun.activation</groupId>
+  <artifactId>jakarta.activation</artifactId>
+  <version>1.2.2</version>
+</dependency>
+<!-- ✅ JAX-WS API (provides WebServiceException, Service, etc.) -->
+<dependency>
+  <groupId>javax.xml.ws</groupId>
+  <artifactId>jaxws-api</artifactId>
+  <version>2.3.1</version>
+</dependency>
+
+<!-- ✅ JAX-WS Runtime (Metro implementation) -->
+<dependency>
+  <groupId>com.sun.xml.ws</groupId>
+  <artifactId>rt</artifactId>
+  <version>2.3.3</version>
+</dependency>
   </dependencies>
+
+  <build>
+    <finalName>SOA_PROJECT_BMI_TASK2_2</finalName>
+
+    <plugins>
+      <!-- ✅ Compiler plugin -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <source>17</source>
+          <target>17</target>
+        </configuration>
+      </plugin>
+
+      <!-- ✅ WAR packaging plugin -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>3.4.0</version>
+        <configuration>
+          <failOnMissingWebXml>false</failOnMissingWebXml>
+          <warSourceDirectory>src/main/webapp</warSourceDirectory>
+        </configuration>
+      </plugin>
+
+      <!-- ✅ JAX-WS code generator -->
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>jaxws-maven-plugin</artifactId>
+  <version>2.6</version>
+  <executions>
+    <execution>
+      <id>wsimport-bmi</id>
+      <goals>
+        <goal>wsimport</goal>
+      </goals>
+    </execution>
+  </executions>
+  <configuration>
+    <!-- ✅ Use full path reference -->
+    <wsdlFiles>
+      <wsdlFile>${project.basedir}/src/main/resources/bmi.wsdl</wsdlFile>
+    </wsdlFiles>
+
+    <!-- ✅ Where to generate client code -->
+    <packageName>BMI_Client</packageName>
+    <sourceDestDir>${project.build.directory}/generated-sources/wsimport</sourceDestDir>
+
+    <!-- Optional but useful -->
+    <verbose>true</verbose>
+    <keep>true</keep>
+  </configuration>
+</plugin>
+    </plugins>
+  </build>
 </project>
