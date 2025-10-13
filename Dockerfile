@@ -1,10 +1,10 @@
 FROM tomcat:9.0-jdk17-temurin
 WORKDIR /usr/local/tomcat
 
-# Remove default app
+# Remove default ROOT app
 RUN rm -rf webapps/*
 
-# Copy prebuilt WAR into ROOT
+# Copy WAR from project root
 COPY SOA_PROJECT_BMI_TASK2_2.war webapps/ROOT.war
 
 # Allow Railway dynamic port
