@@ -80,6 +80,15 @@
     "category" : "Underweight",
     "gender" : "Male"
   },
+  "Kaynat" : {
+    "name" : "Kaynat",
+    "age" : 32,
+    "weight" : 63.0,
+    "height" : 5.1,
+    "bmi" : 2.4221453287197234,
+    "category" : "Underweight",
+    "gender" : "Female"
+  },
   "Sara" : {
     "name" : "Sara",
     "age" : 35,

@@ -1,96 +1,120 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
   <groupId>SOA_PROJECT_BMI_TASK2_2</groupId>
   <artifactId>SOA_PROJECT_BMI_TASK2_2</artifactId>
   <version>0.0.1-SNAPSHOT</version>
   <packaging>jar</packaging>
-	<build>
-	  <plugins>
-	    <plugin>
-	      <groupId>org.codehaus.mojo</groupId>
-	      <artifactId>jaxws-maven-plugin</artifactId>
-	      <version>2.3</version>
-	      <executions>
-	        <execution>
-	          <goals>
-	            <goal>wsimport</goal>
-	          </goals>
-	        </execution>
-	      </executions>
-	      <configuration>
-	        <wsdlUrls>
-	          <wsdlUrl>http://localhost:8081/bmi?wsdl</wsdlUrl>
-	        </wsdlUrls>
-	        <packageName>BMI_Client</packageName>
-	        <sourceDestDir>${project.build.directory}/generated-sources/wsimport</sourceDestDir>
-	      </configuration>
-	    </plugin>
-	  </plugins>
-	</build>
+
   <name>SOA_PROJECT_BMI_TASK2_2</name>
   <url>http://maven.apache.org</url>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
   </properties>
 
   <dependencies>
+    <!-- JUnit -->
     <dependency>
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
       <version>3.8.1</version>
       <scope>test</scope>
     </dependency>
+
+    <!-- Custom module -->
     <dependency>
-    	<groupId>2025_SOA_L2_01_ws_jp</groupId>
-    	<artifactId>2025_SOA_L2_01_ws_jp</artifactId>
-    	<version>0.0.1-SNAPSHOT</version>
-    </dependency>
-	<dependency>
-	  <groupId>com.fasterxml.jackson.core</groupId>
-	  <artifactId>jackson-databind</artifactId>
-	  <version>2.17.0</version>
-	</dependency>
-	
-	<dependency>
-	  <groupId>com.fasterxml.jackson.core</groupId>
-	  <artifactId>jackson-core</artifactId>
-	  <version>2.17.0</version>
-	</dependency>
-	
-	<dependency>
-	  <groupId>com.fasterxml.jackson.core</groupId>
-	  <artifactId>jackson-annotations</artifactId>
-	  <version>2.17.0</version>
-	</dependency>
-	<dependency>
-	  <groupId>javax.servlet</groupId>
-	  <artifactId>javax.servlet-api</artifactId>
-	  <version>4.0.1</version>
-	  <scope>provided</scope>
-	</dependency>
-    <!-- Jetty Server -->
-    <dependency>
-        <groupId>org.eclipse.jetty</groupId>
-        <artifactId>jetty-server</artifactId>
-        <version>9.4.51.v20230217</version>
+      <groupId>2025_SOA_L2_01_ws_jp</groupId>
+      <artifactId>2025_SOA_L2_01_ws_jp</artifactId>
+      <version>0.0.1-SNAPSHOT</version>
     </dependency>
 
-    <!-- Jetty Servlet -->
+    <!-- Jackson -->
     <dependency>
-        <groupId>org.eclipse.jetty</groupId>
-        <artifactId>jetty-servlet</artifactId>
-        <version>9.4.51.v20230217</version>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>2.17.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-core</artifactId>
+      <version>2.17.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-annotations</artifactId>
+      <version>2.17.0</version>
+    </dependency>
+
+    <!-- Jetty -->
+    <dependency>
+      <groupId>org.eclipse.jetty</groupId>
+      <artifactId>jetty-server</artifactId>
+      <version>9.4.51.v20230217</version>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.jetty</groupId>
+      <artifactId>jetty-servlet</artifactId>
+      <version>9.4.51.v20230217</version>
     </dependency>
 
     <!-- Servlet API -->
     <dependency>
-        <groupId>javax.servlet</groupId>
-        <artifactId>javax.servlet-api</artifactId>
-        <version>4.0.1</version>
-        <scope>provided</scope>
+      <groupId>javax.servlet</groupId>
+      <artifactId>javax.servlet-api</artifactId>
+      <version>4.0.1</version>
+      <scope>provided</scope>
     </dependency>
   </dependencies>
+
+  <build>
+    <plugins>
+      <!-- ✅ Modern, supported JAX-WS plugin -->
+      <plugin>
+        <groupId>com.sun.xml.ws</groupId>
+        <artifactId>jaxws-maven-plugin</artifactId>
+        <version>3.0.2</version>
+        <executions>
+          <execution>
+            <goals>
+              <goal>wsimport</goal>
+            </goals>
+            <configuration>
+              <wsdlUrls>
+                <wsdlUrl>http://localhost:8081/bmi?wsdl</wsdlUrl>
+              </wsdlUrls>
+              <packageName>BMI_Client</packageName>
+              <sourceDestDir>${project.build.directory}/generated-sources/wsimport</sourceDestDir>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- ✅ Make JAR runnable -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <version>3.3.0</version>
+        <configuration>
+          <archive>
+            <manifest>
+              <mainClass>API.BMIServer</mainClass> <!-- adjust if needed -->
+            </manifest>
+          </archive>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <repositories>
+    <repository>
+      <id>eclipse-ee4j</id>
+      <url>https://repo.eclipse.org/content/groups/ee4j/</url>
+    </repository>
+  </repositories>
 </project>
