@@ -7,7 +7,7 @@ COPY pom.xml .
 COPY src ./src
 
 # build the WAR (skip tests for faster builds)
-RUN mvn clean package -DskipTests
+RUN mvn clean package -DskipTests -Djaxws.skip=true
 
 # ---------- Run stage ----------
 FROM eclipse-temurin:21-jdk
