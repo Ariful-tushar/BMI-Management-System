@@ -1,18 +1,15 @@
-# -------------------------------
-# Jetty-based runtime for Railway
-# -------------------------------
 FROM eclipse-temurin:17-jdk
 WORKDIR /app
 
-# Copy your already-built WAR from your repo root (same folder as pom.xml)
-COPY SOA_PROJECT_BMI_TASK2_2.war app.war
-
-# Copy web resources if needed (optional)
+# Copy compiled classes directly from your local target folder
+COPY target/classes ./classes
 COPY src/main/webapp ./webapp
 
-# Environment and port setup
+# (Optional) copy other generated files
+COPY bmi.wsdl ./bmi.wsdl
+
 ENV PORT=8080
 EXPOSE 8080
 
-# Run the Jetty embedded server
-CMD ["java", "-cp", "app.war", "API.BMIServer"]
+# Run your Jetty embedded main class
+CMD ["java", "-cp", "classes", "API.BMIServer"]
