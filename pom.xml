@@ -73,27 +73,25 @@
   </dependencies>
 
   <build>
-    <plugins>
-      <!-- ✅ Modern, supported JAX-WS plugin -->
-      <plugin>
-        <groupId>com.sun.xml.ws</groupId>
-        <artifactId>jaxws-maven-plugin</artifactId>
-        <version>3.0.2</version>
-        <executions>
-          <execution>
-            <goals>
-              <goal>wsimport</goal>
-            </goals>
-            <configuration>
-              <wsdlUrls>
-                <wsdlUrl>${project.basedir}/src/main/resources/wsdl/bmi.wsdl</wsdlUrl>
-              </wsdlUrls>
-              <packageName>BMI_Client</packageName>
-              <sourceDestDir>${project.build.directory}/generated-sources/wsimport</sourceDestDir>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
+    <plugin>
+  <groupId>com.sun.xml.ws</groupId>
+  <artifactId>jaxws-maven-plugin</artifactId>
+  <version>3.0.2</version>
+  <executions>
+    <execution>
+      <goals>
+        <goal>wsimport</goal>
+      </goals>
+      <configuration>
+        <wsdlFiles>
+          <wsdlFile>${project.basedir}/src/main/resources/wsdl/bmi.wsdl</wsdlFile>
+        </wsdlFiles>
+        <packageName>BMI_Client</packageName>
+        <sourceDestDir>${project.build.directory}/generated-sources/wsimport</sourceDestDir>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
 
       <!-- ✅ Make JAR runnable -->
       <plugin>
