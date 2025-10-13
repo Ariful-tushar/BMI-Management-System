@@ -1,4 +1,7 @@
-const API_URL = "http://localhost:8082/bmi";
+const API_URL =
+  window.location.hostname === "localhost"
+    ? "http://localhost:8080/bmi"
+    : "/bmi";
 
 let deleteTargetName = null;
 
