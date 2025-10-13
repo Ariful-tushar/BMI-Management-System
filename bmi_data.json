@@ -1,31 +1,4 @@
 {
-  "Jakub" : {
-    "name" : "Jakub",
-    "age" : 30,
-    "weight" : 78.0,
-    "height" : 5.6,
-    "bmi" : 2.487244897959184,
-    "category" : "Underweight",
-    "gender" : "Male"
-  },
-  "jakub" : {
-    "name" : "jakub",
-    "age" : 32,
-    "weight" : 50.0,
-    "height" : 4.2,
-    "bmi" : 2.834467120181406,
-    "category" : "Underweight",
-    "gender" : "Male"
-  },
-  "Ariful" : {
-    "name" : "Ariful",
-    "age" : 30,
-    "weight" : 65.0,
-    "height" : 5.2,
-    "bmi" : 2.4038461538461537,
-    "category" : "Underweight",
-    "gender" : "Male"
-  },
   "Rahim" : {
     "name" : "Rahim",
     "age" : 40,
