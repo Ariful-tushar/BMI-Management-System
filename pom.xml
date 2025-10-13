@@ -28,11 +28,11 @@
     </dependency>
 
     <!-- Custom module -->
-    <dependency>
+    <!-- <dependency>
       <groupId>2025_SOA_L2_01_ws_jp</groupId>
       <artifactId>2025_SOA_L2_01_ws_jp</artifactId>
       <version>0.0.1-SNAPSHOT</version>
-    </dependency>
+    </dependency> -->
 
     <!-- Jackson -->
     <dependency>
